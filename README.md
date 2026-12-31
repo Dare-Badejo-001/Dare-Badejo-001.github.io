@@ -1,6 +1,14 @@
-# dare-badejo-001.github.io
+# Website of Oluwadare Badejo
 
-Personal site of Dare Badejo, built with [Astro](https://astro.build).
+[![The home page, with a small decision model to try](docs/home.png)](https://dare-badejo-001.github.io)
+
+**[Visit the site](https://dare-badejo-001.github.io)**
+
+My portfolio, with six decision models that run in the browser. They cover how much to make, scheduling, supply networks, environmental trade-offs, recycling and finding the best answer on a bumpy surface. The code for all six is in [`src/scripts/models.js`](src/scripts/models.js), with no libraries behind it.
+
+![Three of the models: a supply network, a machine schedule and a search for the best option](docs/models.png)
+
+Built with [Astro](https://astro.build). To run it yourself:
 
 ```
 npm install
