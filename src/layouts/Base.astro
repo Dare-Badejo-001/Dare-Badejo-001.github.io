@@ -1,0 +1,84 @@
+---
+import '@fontsource/red-hat-display/latin-700.css';
+import '@fontsource/red-hat-display/latin-800.css';
+import '@fontsource/red-hat-text/latin-400.css';
+import '@fontsource/red-hat-text/latin-500.css';
+import '@fontsource/red-hat-text/latin-700.css';
+import '../styles/site.css';
+import Field from '../components/Field.astro';
+import { links } from '../links';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const here = Astro.url.pathname;
+const url = new URL(here, Astro.site).href;
+const image = new URL('/social-card.png', Astro.site).href;
+const nav = [
+  ['Work', '/work/'],
+  ['Research', '/research/'],
+  ['Projects', '/projects/'],
+  ['Writing', '/writing/'],
+  ['About', '/about/'],
+];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Oluwadare Badejo',
+  alternateName: 'Dare Badejo',
+  honorificSuffix: 'PhD',
+  jobTitle: 'Applied Scientist',
+  url: Astro.site?.href,
+  alumniOf: ['University of Delaware', 'University of Lagos'].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+  sameAs: [links.linkedin, links.scholar, links.orcid, links.github],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Oluwadare Badejo, Applied Scientist" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Field />
+    <div class="wrap">
+      <header class="panel">
+        <a class="name" href="/">Oluwadare Badejo</a>
+        <nav aria-label="Main">
+          {nav.map(([label, href]) => <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <main id="main"><slot /></main>
+      <footer id="contact">
+        <div class="panel contact">
+          <div>
+            <h2>Get in touch</h2>
+            <p>I'm always glad to talk about optimization, AI for decision-making and research collaboration.</p>
+          </div>
+          <div>
+            {links.email && <a href={links.email}>Email</a>}
+            <a href={links.linkedin}>LinkedIn</a>
+            <a href={links.scholar}>Google Scholar</a>
+            <a href={links.orcid}>ORCID</a>
+            <a href={links.github}>GitHub</a>
+          </div>
+        </div>
+        <p class="small">© {new Date().getFullYear()} Oluwadare Badejo. The views here are my own.</p>
+      </footer>
+    </div>
+  </body>
+</html>

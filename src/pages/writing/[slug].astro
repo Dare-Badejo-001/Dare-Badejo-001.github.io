@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { day } from '../../dates';
+
+export async function getStaticPaths() {
+  return (await getCollection('writing')).map((essay) => ({ params: { slug: essay.id }, props: { essay } }));
+}
+const { essay } = Astro.props;
+const { Content } = await render(essay);
+---
+<Base title={`${essay.data.title} | Oluwadare Badejo`} description={essay.data.summary}>
+  <div class="page-head">
+    <h1>{essay.data.title}</h1>
+    <p>{day(essay.data.date)}{essay.data.updated && `, updated ${day(essay.data.updated)}`}</p>
+  </div>
+  <section>
+    <article class="panel prose"><Content /></article>
+    <p class="after"><a href="/writing/">All writing</a></p>
+  </section>
+</Base>

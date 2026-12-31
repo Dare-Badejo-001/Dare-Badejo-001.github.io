@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../data/projects.json';
+import { links } from '../links';
+---
+<Base title="Projects | Oluwadare Badejo" description="Published modeling projects by Oluwadare Badejo, how he builds tools with AI assistance, and practice notebooks in Python and Pyomo.">
+  <div class="page-head">
+    <h1>Projects</h1>
+    <p>Published studies first, then how I build software and the notebooks I practice with.</p>
+  </div>
+  <section>
+    <h2>Published studies</h2>
+    <div class="projs">{projects.map((p) => <ProjectCard project={p} />)}</div>
+  </section>
+  <section id="ai">
+    <h2>Building tools with AI assistance</h2>
+    <div class="panel block">
+      <p>I build engineering and sustainability tools in Python, and I use AI coding assistants to work faster. I review what they produce the way I would review a colleague's work: checking the logic, testing the results against known answers, and confirming the science before anyone relies on it.</p>
+      <p>I also review AI-written code in JavaScript, Java and other languages where I have a working knowledge.</p>
+    </div>
+  </section>
+  <section id="practice">
+    <h2>Practice notebooks</h2>
+    <p class="sub">Worked problems and tutorials that I use to learn and to stay sharp. They are exercises, not original research.</p>
+    <div class="projs">
+      <article class="panel proj">
+        <h3>Optimization problems</h3>
+        <p>Power dispatch, machine scheduling, facility location, portfolio choice and electric vehicle charging, worked in Python and Pyomo.</p>
+        <p class="how">Python, Pyomo</p>
+        <a href="https://github.com/Dare-Badejo-001/Optimization-Problems">Open on GitHub</a>
+      </article>
+      <article class="panel proj">
+        <h3>Process design and economics</h3>
+        <p>Tutorial notebooks on distillation, process development and techno-economic analysis with BioSTEAM.</p>
+        <p class="how">Python, BioSTEAM</p>
+        <a href="https://github.com/Dare-Badejo-001/BioSteam-TEA-LCA">Open on GitHub</a>
+      </article>
+    </div>
+    <p class="after"><a href={links.github}>Everything on GitHub</a></p>
+  </section>
+</Base>

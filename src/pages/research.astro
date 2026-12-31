@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import Paper from '../components/Paper.astro';
+import talks from '../data/talks.json';
+import { links } from '../links';
+
+const all = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  ['Journal articles', 'journal'],
+  ['Conference proceedings', 'proceedings'],
+  ['Dissertation', 'dissertation'],
+] as const;
+const themes = [
+  ['schedule', 'Planning that works in practice', 'A good plan has to survive the daily schedule. I connect long-range planning, operations and scheduling so that decisions at each level are feasible together.'],
+  ['tradeoff', 'Resilient supply chains', 'Disruptions and shifting demand can break a supply chain designed only for low cost. My models weigh cost against risk, with applications in pharmaceuticals and modular production.'],
+  ['agents', 'Circular plastics', 'I study how to design recycling and upcycling networks that make economic and environmental sense, including the effects of carbon policy and material degradation.'],
+  ['stages', 'Better sustainability decisions', 'I use optimization and multi-criteria methods to help stakeholders compare environmental impacts and choose between competing options.'],
+];
+---
+<Base title="Research | Oluwadare Badejo" description="Research by Oluwadare Badejo in optimization under uncertainty, resilient supply chains, circular plastics and sustainability decisions, with all publications and talks.">
+  <div class="page-head">
+    <h1>Research</h1>
+    <p>I develop optimization and simulation methods for industrial decisions that have to be made before all the facts are in.</p>
+  </div>
+  <section>
+    <h2>What I study</h2>
+    <div class="panel themes">
+      {themes.map(([art, title, text]) => <div><Art name={art} /><h3>{title}</h3><p>{text}</p></div>)}
+    </div>
+  </section>
+  {groups.map(([label, kind]) => (
+    <section id={kind}>
+      <h2>{label}</h2>
+      <ul class="panel papers">{all.filter((p) => p.data.kind === kind).map((p) => <Paper paper={p.data} authors />)}</ul>
+      {kind === 'journal' && <p class="after"><a href={links.scholar}>See citations on Google Scholar</a></p>}
+    </section>
+  ))}
+  <section id="talks">
+    <h2>Conference presentations</h2>
+    <ul class="panel papers">
+      {talks.map((t) => <li><span class="y">{t.year}</span><div><h3>{t.title}</h3><em>{t.where}{t.note && `. ${t.note}`}</em></div></li>)}
+    </ul>
+  </section>
+  <section id="review">
+    <h2>Peer review</h2>
+    <div class="panel block"><p>I review for Computers & Chemical Engineering, AIChE Journal, Industrial & Engineering Chemistry Research, Sustainable Production and Consumption, and Resources, Conservation & Recycling.</p></div>
+  </section>
+</Base>

@@ -1,0 +1,8 @@
+---
+import art from '../data/art.json';
+interface Props { name: string }
+const { name } = Astro.props;
+const shapes = (art as Record<string, string>)[name];
+if (!shapes) throw new Error(`No illustration called "${name}"`);
+---
+<svg class="art" viewBox="0 0 420 166" aria-hidden="true" set:html={shapes} />

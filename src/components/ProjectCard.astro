@@ -1,0 +1,13 @@
+---
+import Art from './Art.astro';
+import { doiUrl } from '../links';
+interface Props { project: { title: string; text: string; how: string; doi: string; art: string } }
+const { project } = Astro.props;
+---
+<article class="panel proj">
+  <Art name={project.art} />
+  <h3>{project.title}</h3>
+  <p>{project.text}</p>
+  <p class="how">{project.how}</p>
+  <a href={doiUrl(project.doi)} aria-label={`Read the paper: ${project.title}`}>Read the paper</a>
+</article>

@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeroModel from '../components/HeroModel.astro';
+import Models from '../components/Models.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Paper from '../components/Paper.astro';
+import projects from '../data/projects.json';
+import { profile } from '../profile';
+import portrait from '../assets/dare-badejo.jpg';
+
+const papers = (await getCollection('publications', (p) => p.data.kind === 'journal'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+<Base
+  title="Oluwadare Badejo | Applied Scientist"
+  description="Applied scientist in optimization, AI and decision science. I build decision models that help large industrial systems stay efficient, resilient and sustainable."
+>
+  <div class="hero">
+    <div>
+      <div class="who">
+        <Image src={portrait} alt="Portrait of Oluwadare Badejo" width={76} densities={[1, 2, 3]} loading="eager" />
+        <div><strong>{profile.name} <span class="pronouns">{profile.pronouns}</span></strong>{profile.headline}</div>
+      </div>
+      <h1>I build decision models that help large industrial systems stay efficient, resilient and sustainable when conditions are uncertain.</h1>
+      <p class="lead">I work where optimization, AI and industrial systems meet, turning complex problems into tools that technical and business teams can use.</p>
+      <div class="btns"><a class="btn" href="/work/">See my work</a><a class="btn alt" href="#contact">Get in touch</a></div>
+    </div>
+    <HeroModel />
+  </div>
+
+  <section id="models">
+    <h2>See how it works</h2>
+    <p class="sub">Five more small models you can change. They solve real problems in your browser, using made-up numbers.</p>
+    <noscript><p class="sub">These models need JavaScript to run.</p></noscript>
+    <Models />
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="projs">
+      {projects.map((p) => <ProjectCard project={p} />)}
+      <article class="panel proj wide">
+        <div><h3>More projects and code</h3><p>Practice notebooks in optimization, and how I build tools with AI assistance.</p></div>
+        <a href="/projects/">See all projects</a>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recent papers</h2>
+    <ul class="panel papers">{papers.map((p) => <Paper paper={p.data} />)}</ul>
+    <p class="after"><a href="/research/">All publications and talks</a></p>
+  </section>
+
+  <section>
+    <h2>Tools and standards</h2>
+    <dl class="panel tools">
+      <dt>Programming</dt><dd>Python first, with SQL, R and MATLAB. I also review, test and validate AI-written code.</dd>
+      <dt>Optimization</dt><dd>GAMS, Pyomo, AIMMS, Gurobi, CPLEX</dd>
+      <dt>Life cycle assessment</dt><dd>SimaPro, openLCA, Sphera (GaBi), ecoinvent</dd>
+      <dt>Standards</dt><dd>ISO 14040 and 14044, ISO 14067, ISO 22095, ISO 59020</dd>
+    </dl>
+    <p class="after"><a href="/about/#skills">Full list of skills and standards</a></p>
+  </section>
+</Base>
+<script>
+  import '../scripts/models.js';
+</script>

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import cases from '../data/cases.json';
+import jobs from '../data/jobs.json';
+import { doiUrl } from '../links';
+---
+<Base title="Work | Oluwadare Badejo" description="Case studies in pharmaceutical supply chains, plastic waste, production planning and sustainability tools, with Oluwadare Badejo's professional experience.">
+  <div class="page-head">
+    <h1>Work</h1>
+    <p>Four problems I have worked on, what I did, and what came out of it.</p>
+  </div>
+  <section>
+    {cases.map((c) => (
+      <article class="panel case">
+        <Art name={c.art} />
+        <div>
+          <h2>{c.title}</h2>
+          <dl>
+            <dt>The problem</dt><dd>{c.problem}</dd>
+            <dt>What I did</dt><dd>{c.work}</dd>
+            <dt>What came out of it</dt><dd>{c.result}</dd>
+          </dl>
+          {c.sources.length > 0 && (
+            <ul class="src">{c.sources.map(([label, doi]) => <li><a href={doiUrl(doi)}>{label}</a></li>)}</ul>
+          )}
+        </div>
+      </article>
+    ))}
+  </section>
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="panel jobs">
+      {jobs.map((j) => (
+        <li><span class="when">{j.when}</span><div><strong>{j.role}</strong>{j.org}<p>{j.text}</p></div></li>
+      ))}
+    </ol>
+    <div class="btns"><a class="btn" href="/dare-badejo-cv.pdf">Download my CV (PDF)</a></div>
+  </section>
+</Base>

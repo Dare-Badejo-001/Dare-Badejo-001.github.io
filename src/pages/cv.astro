@@ -1,0 +1,97 @@
+---
+// The PDF at /dare-badejo-cv.pdf is printed from this page with `npm run cv`.
+import '@fontsource/red-hat-display/latin-700.css';
+import '@fontsource/red-hat-text/latin-400.css';
+import '@fontsource/red-hat-text/latin-500.css';
+import '@fontsource/red-hat-text/latin-700.css';
+import { getCollection } from 'astro:content';
+import jobs from '../data/jobs.json';
+import talks from '../data/talks.json';
+import awards from '../data/awards.json';
+import skills from '../data/skills.json';
+import { links, doiUrl } from '../links';
+import { profile } from '../profile';
+const pubs = (await getCollection('publications')).map((p) => p.data).sort((a, b) => a.order - b.order);
+const groups = [['Journal articles', 'journal'], ['Conference proceedings', 'proceedings'], ['Dissertation', 'dissertation']] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Oluwadare Badejo, PhD: curriculum vitae</title>
+    <meta name="description" content="Curriculum vitae of Oluwadare Badejo, PhD, applied scientist." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <h1>Oluwadare Badejo, PhD</h1>
+      <p class="title">{profile.headline}</p>
+      <p class="links">
+        Houston, Texas
+        {links.email && <a href={links.email}>{links.email.replace('mailto:', '')}</a>}
+        <a href="https://dare-badejo-001.github.io/">dare-badejo-001.github.io</a>
+        <a href={links.linkedin}>LinkedIn</a>
+        <a href={links.scholar}>Google Scholar</a>
+        <a href={links.orcid}>ORCID 0000-0001-9520-4505</a>
+      </p>
+      <p>I build decision models that help large industrial systems stay efficient, resilient and sustainable when conditions are uncertain. My work combines optimization, AI and simulation, and I currently apply it to sustainability at Dow.</p>
+
+      <h2>Experience</h2>
+      {jobs.map((j) => <div class="row"><span>{j.when}</span><div><strong>{j.role}</strong>, {j.org}<p>{j.text}</p></div></div>)}
+
+      <h2>Education</h2>
+      <div class="row"><span>2019 – 2024</span><div><strong>PhD, Chemical and Biomolecular Engineering</strong>, University of Delaware<p>Advisor: Professor Marianthi G. Ierapetritou</p></div></div>
+      <div class="row"><span>2011 – 2015</span><div><strong>BSc, Chemical Engineering, First Class Honours</strong>, University of Lagos</div></div>
+      <div class="row"><span>2008 – 2010</span><div><strong>National Diploma, Chemical Engineering, Distinction</strong>, Lagos State Polytechnic</div></div>
+
+      <h2>Skills</h2>
+      {skills.tools.map(([k, v]) => <div class="row"><span>{k}</span><div>{v}</div></div>)}
+
+      <h2>Standards</h2>
+      {skills.standards.map(([k, v]) => <div class="row"><span>{k}</span><div>{v}</div></div>)}
+
+      {groups.map(([label, kind]) => (
+        <>
+          <h2>{label}</h2>
+          <ol>{pubs.filter((p) => p.kind === kind).map((p) => (
+            <li>{p.authors} ({p.year}). {p.title}. <i>{p.venue}</i>{p.details && `, ${p.details}`}.{p.doi && <> <a href={doiUrl(p.doi)}>doi.org/{p.doi}</a></>}</li>
+          ))}</ol>
+        </>
+      ))}
+
+      <h2>Conference presentations</h2>
+      <ol>{talks.map((t) => <li>{t.title}. {t.where}, {t.year}.{t.note && ` ${t.note}.`}</li>)}</ol>
+
+      <h2>Awards</h2>
+      {awards.map(([name, year]) => <div class="row"><span>{year}</span><div>{name}</div></div>)}
+
+      <h2>Service and leadership</h2>
+      <div class="row"><span>Peer review</span><div>Computers & Chemical Engineering; AIChE Journal; Industrial & Engineering Chemistry Research; Sustainable Production and Consumption; Resources, Conservation & Recycling</div></div>
+      <div class="row"><span>2023 – 2024</span><div>President and founding member, African Graduate Student Organization, University of Delaware</div></div>
+      <div class="row"><span>2012 – 2015</span><div>President and founding member, Academic Resource Team, University of Lagos</div></div>
+      <div class="row"><span>Memberships</span><div>AIChE (Computing and Systems Technology Division), NOBCChE</div></div>
+      <div class="row"><span>Languages</span><div>English and Yoruba</div></div>
+    </main>
+  </body>
+</html>
+<style>
+  body { margin: 0; color: #0b2239; background: #fff; font: 400 15px/1.5 'Red Hat Text', system-ui, sans-serif; }
+  main { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
+  h1, h2 { font-family: 'Red Hat Display', sans-serif; font-weight: 700; margin: 0; }
+  h1 { font-size: 28px; line-height: 1.2; }
+  h2 { font-size: 17px; color: #1a4f9a; margin: 22px 0 8px; padding-bottom: 3px; border-bottom: 1px solid #b9cbdc; break-after: avoid; }
+  p { margin: 0; }
+  a { color: #1a4f9a; }
+  .title { font-size: 17px; font-weight: 500; margin: 2px 0 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-bottom: 12px; }
+  .row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 3px 0; break-inside: avoid; }
+  .row > span { color: #3a5068; }
+  .row p { color: #3a5068; }
+  ol { margin: 0; padding-left: 22px; }
+  li { padding: 2px 0; break-inside: avoid; }
+  @media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  @page { size: letter; margin: 0.6in 0.7in; }
+  @media print { body { font-size: 10pt; } main { max-width: none; padding: 0; } h1 { font-size: 20pt; } h2 { font-size: 12.5pt; } }
+</style>

@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { doiUrl } from '../links';
+interface Props { paper: CollectionEntry<'publications'>['data']; authors?: boolean }
+const { paper, authors = false } = Astro.props;
+const byline = paper.authors.replace(/O\.( A\.)? Badejo/, (m) => `<b>${m}</b>`);
+---
+<li>
+  <span class="y">{paper.year}</span>
+  <div>
+    <h3>{paper.doi ? <a href={doiUrl(paper.doi)}>{paper.title}</a> : paper.title}</h3>
+    {authors && <span class="by" set:html={byline} />}
+    <em>{paper.venue}{authors && paper.details && `, ${paper.details}`}</em>
+  </div>
+</li>

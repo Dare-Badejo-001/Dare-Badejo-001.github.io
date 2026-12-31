@@ -1,0 +1,34 @@
+[
+  {
+    "art": "tradeoff",
+    "title": "Pharmaceutical supply chains under disruption",
+    "problem": "Medicines have to reach patients even when a supplier or plant is down. A supply chain planned only for low cost has little room to respond.",
+    "work": "I built optimization models that weigh cost, environmental impact and service together, then added risk measures so that plans hold up across many possible disruptions.",
+    "result": "Planning for the average outcome costs less on paper. Planning for risk costs more but holds up across scenarios, and in this study that protection was worth the extra cost.",
+    "sources": [["Risk measures study, 2025", "10.1002/aic.18770"], ["Multi-objective study, 2024", "10.1016/j.compchemeng.2024.108769"]]
+  },
+  {
+    "art": "network",
+    "title": "Plastic waste and carbon policy",
+    "problem": "There are many ways to recycle plastic, and the most profitable is not always the cleanest. Companies and policymakers need to know which to build, and where.",
+    "work": "With colleagues at Delaware, I built network models that choose technologies, sites and transport under different goals, including a carbon tax and a carbon cap.",
+    "result": "The best mix changes with the goal. Pyrolysis led on profit, while hydrocracking and mechanical recycling led on cutting carbon. Current carbon taxes were too low to reach the 2050 targets.",
+    "sources": [["Carbon policy study, 2025", "10.1021/acs.iecr.4c03942"], ["Low-density polyethylene study, 2024", "10.1016/j.spc.2024.04.021"]]
+  },
+  {
+    "art": "schedule",
+    "title": "Planning that respects the schedule",
+    "problem": "Long-range plans often assume more than a plant can deliver. The gap only shows up later, when someone tries to schedule the work.",
+    "work": "I used data to learn which production targets a schedule can meet, then built those limits into the supply chain plan.",
+    "result": "One model covers long-range planning, operations and scheduling. We tested it on two case studies.",
+    "sources": [["Planning and scheduling study, 2022", "10.1016/j.compchemeng.2022.107759"]]
+  },
+  {
+    "art": "stages",
+    "title": "Sustainability tools at Dow",
+    "problem": "Carbon footprints and life cycle assessments done by hand are slow, and hard to keep consistent across a large product range.",
+    "work": "I lead ISO-compliant life cycle assessments across several business segments, and design automated tools that replace manual workflows. I also developed a mass balance framework that connects cost, carbon accounting and trade-off analysis.",
+    "result": "The work supports strategic and portfolio decisions. I also train colleagues and host customer workshops on sustainability methods.",
+    "sources": []
+  }
+]

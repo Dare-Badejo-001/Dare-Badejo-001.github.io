@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { day } from '../../dates';
+const essays = (await getCollection('writing')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+<Base title="Writing | Oluwadare Badejo" description="Short essays by Oluwadare Badejo on disruption, carbon and cost, useful models and AI for decisions.">
+  <div class="page-head"><h1>Writing</h1><p>Short pieces on what I have learned from building decision models.</p></div>
+  <section class="essays">
+    {essays.map((e) => (
+      <article class="panel essay-card">
+        <h2><a href={`/writing/${e.id}/`}>{e.data.title}</a></h2>
+        <p>{e.data.summary}</p>
+        <time datetime={(e.data.updated ?? e.data.date).toISOString().slice(0, 10)}>{e.data.updated ? 'Updated ' : ''}{day(e.data.updated ?? e.data.date)}</time>
+      </article>
+    ))}
+  </section>
+</Base>

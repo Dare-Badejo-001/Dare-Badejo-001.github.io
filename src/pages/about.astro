@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import skills from '../data/skills.json';
+import awards from '../data/awards.json';
+---
+<Base title="About | Oluwadare Badejo" description="Oluwadare Badejo is an applied scientist at Dow in Houston with a PhD in Chemical and Biomolecular Engineering from the University of Delaware.">
+  <div class="page-head">
+    <h1>About</h1>
+    <p>I'm an applied scientist at Dow in Houston, working where optimization, AI and industrial systems meet.</p>
+  </div>
+  <section>
+    <div class="panel block">
+      <p>I turn complex problems into models and digital tools that technical and business teams can use to make better decisions. At Dow, I currently apply that to sustainability as a Senior Research Specialist in the Carbon & Life Cycle Assessment Group.</p>
+      <p>I earned my PhD at the University of Delaware, where I developed optimization methods for supply chains facing disruption and uncertainty. That research covered pharmaceutical supply, modular production and plastic waste.</p>
+      <p>My long-term goal is to design intelligent decision systems that combine AI, optimization, simulation and domain expertise to address large industrial and societal challenges.</p>
+      <div class="btns"><a class="btn" href="/dare-badejo-cv.pdf">Download my CV (PDF)</a><a class="btn alt" href="/work/#experience">See my experience</a></div>
+    </div>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="panel tools">{skills.tools.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+  </section>
+  <section id="standards">
+    <h2>Standards I work with</h2>
+    <dl class="panel tools">{skills.standards.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+  </section>
+  <section id="education">
+    <h2>Education</h2>
+    <ol class="panel jobs">
+      <li><span class="when">2019 – 2024</span><div><strong>PhD, Chemical and Biomolecular Engineering</strong>University of Delaware<p>Advisor: Professor Marianthi G. Ierapetritou</p></div></li>
+      <li><span class="when">2011 – 2015</span><div><strong>BSc, Chemical Engineering, First Class Honours</strong>University of Lagos<p>Design project on making titanium dioxide pigment from local ilmenite, which won the national student design prize.</p></div></li>
+      <li><span class="when">2008 – 2010</span><div><strong>National Diploma, Chemical Engineering, Distinction</strong>Lagos State Polytechnic</div></li>
+    </ol>
+  </section>
+  <section id="awards">
+    <h2>Awards</h2>
+    <ul class="panel papers">{awards.map(([name, year]) => <li><span class="y">{year}</span><h3>{name}</h3></li>)}</ul>
+  </section>
+  <section id="community">
+    <h2>Teaching and community</h2>
+    <div class="panel block">
+      <ul>
+        <li>President and founding member, African Graduate Student Organization, University of Delaware (2023 – 2024)</li>
+        <li>Taught four undergraduate courses at the University of Lagos and set up a mentoring program (2018 – 2019)</li>
+        <li>President and founding member, Academic Resource Team, University of Lagos (2012 – 2015)</li>
+        <li>Member of AIChE (Computing and Systems Technology Division) and NOBCChE</li>
+      </ul>
+      <p>I speak English and Yoruba.</p>
+    </div>
+  </section>
+</Base>

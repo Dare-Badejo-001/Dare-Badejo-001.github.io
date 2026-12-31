@@ -1,0 +1,54 @@
+{
+  "tools": [
+    [
+      "Optimization",
+      "GAMS, Pyomo, AIMMS, Gurobi, CPLEX, BARON. Mixed-integer, stochastic, robust and multi-objective models."
+    ],
+    [
+      "Programming",
+      "Python is my main language. Also SQL, R, MATLAB, Git, Docker and FastAPI, with working knowledge of JavaScript and Java."
+    ],
+    [
+      "AI and data science",
+      "PyTorch, TensorFlow, scikit-learn, XGBoost, language models, AI agents and Claude Code."
+    ],
+    [
+      "AI-assisted development",
+      "Directing AI coding tools to build analysis software, and reviewing, testing and validating the code they write."
+    ],
+    [
+      "Life cycle assessment",
+      "SimaPro, openLCA and Sphera (GaBi). Life cycle, techno-economic, carbon, water footprint and mass balance studies."
+    ],
+    [
+      "LCA databases",
+      "ecoinvent and Sphera managed LCA content."
+    ],
+    [
+      "Simulation",
+      "Agent-based modeling, Aspen Plus, Aspen HYSYS and BioSTEAM."
+    ],
+    [
+      "Data and reporting",
+      "SQL databases, pandas, Power BI, Tableau and GIS."
+    ]
+  ],
+  "standards": [
+    [
+      "Life cycle assessment and footprints",
+      "ISO 14040 and 14044 (life cycle assessment), ISO 14067 (product carbon footprint), ISO 14046 (water footprint), ISO 14071 (critical review)"
+    ],
+    [
+      "Mass balance and chain of custody",
+      "ISO 22095 and 22095-2 (mass balance), ISO 14051 (material flow cost accounting), ISCC PLUS"
+    ],
+    [
+      "Circular economy and plastics",
+      "ISO 59004 (principles), ISO 59020 (measuring circularity), ISO 15270 (plastics recycling)"
+    ],
+    [
+      "Reporting and declarations",
+      "ISO 14064-1 and the GHG Protocol (greenhouse gas inventories), ISO 14025 and EN 15804 (environmental product declarations)"
+    ]
+  ]
+}

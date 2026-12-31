@@ -1,0 +1,34 @@
+[
+  {
+    "id": "delaware",
+    "art": "agents",
+    "title": "How plastic recycling behaves in Delaware",
+    "text": "Plastic loses quality each time it is recycled. This study simulates the people and companies in Delaware's recycling supply chain, and finds that this limit holds back performance but also makes emissions and recycled-plastic use steadier.",
+    "how": "Agent-based modeling, published 2026",
+    "doi": "10.1021/acs.iecr.6c03562"
+  },
+  {
+    "id": "ldpe",
+    "art": "network",
+    "title": "Where plastic waste should go",
+    "text": "A network model for low-density polyethylene waste on the US East Coast. Pyrolysis earned the most, while a mix of mechanical recycling, hydrogenolysis and hydrocracking had the lowest global warming potential.",
+    "how": "Mixed-integer optimization, published 2024",
+    "doi": "10.1016/j.spc.2024.04.021"
+  },
+  {
+    "id": "pharma",
+    "art": "tradeoff",
+    "title": "Keeping medicines available",
+    "text": "A model for pharmaceutical supply chains facing disruption. It balances cost, environmental impact and fair service, and compares a disruption model against a baseline.",
+    "how": "Multi-objective optimization, published 2024",
+    "doi": "10.1016/j.compchemeng.2024.108769"
+  },
+  {
+    "id": "planning",
+    "art": "schedule",
+    "title": "Plans that survive the schedule",
+    "text": "Long-range supply chain plans often ignore what the shop floor can do. This work learns the scheduling limits from data and builds them into the plan, tested on two case studies.",
+    "how": "Data-driven feasibility analysis, published 2022",
+    "doi": "10.1016/j.compchemeng.2022.107759"
+  }
+]

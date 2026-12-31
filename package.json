@@ -1,29 +1,23 @@
 {
-  "name": "dare-portfolio",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "name": "dare-badejo-site",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
   "scripts": {
-    "generate-images": "node scripts/generate-images.js",
-    "generate-themes": "node scripts/generate-themes.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cv": "sh tools/print-cv.sh"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Dare-Badejo-001/Dare-Badejo-001.github.io.git"
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/red-hat-display": "^6.0.1",
+    "@fontsource/red-hat-text": "^6.0.1",
+    "astro": "^7.5.5"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/Dare-Badejo-001/Dare-Badejo-001.github.io/issues"
-  },
-  "homepage": "https://github.com/Dare-Badejo-001/Dare-Badejo-001.github.io#readme",
   "devDependencies": {
-    "canvas": "^3.2.3"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

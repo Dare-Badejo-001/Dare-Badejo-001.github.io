@@ -1,0 +1,165 @@
+[
+  {
+    "id": "plastic-circularity-delaware",
+    "order": 0,
+    "kind": "journal",
+    "title": "Modeling Plastic Circularity under Material Degradation Constraints: An Agent-Based Study of Delaware's Recycling Supply Chain",
+    "authors": "O. Badejo, I. O. Kunlere, B. Hernández, K. U. Shah, M. G. Ierapetritou",
+    "venue": "Industrial & Engineering Chemistry Research",
+    "details": "65 (44), 23421–23443",
+    "year": 2026,
+    "doi": "10.1021/acs.iecr.6c03562"
+  },
+  {
+    "id": "pharma-risk-measures",
+    "order": 1,
+    "kind": "journal",
+    "title": "Optimization of pharmaceutical supply chains: Navigating disruptions and operational uncertainty utilizing risk measures",
+    "authors": "O. Badejo, M. G. Ierapetritou",
+    "venue": "AIChE Journal",
+    "details": "71 (6), e18770",
+    "year": 2025,
+    "doi": "10.1002/aic.18770"
+  },
+  {
+    "id": "plastic-carbon-policies",
+    "order": 2,
+    "kind": "journal",
+    "title": "Design of the Transition for Sustainable Plastic Waste Management under Carbon Policies in the United States",
+    "authors": "O. Badejo, B. Hernández, M. G. Ierapetritou",
+    "venue": "Industrial & Engineering Chemistry Research",
+    "details": "64 (10), 5476–5492",
+    "year": 2025,
+    "doi": "10.1021/acs.iecr.4c03942"
+  },
+  {
+    "id": "pharma-resilience",
+    "order": 3,
+    "kind": "journal",
+    "title": "Enhancing pharmaceutical supply chain resilience: A multi-objective study with disruption management",
+    "authors": "O. Badejo, M. G. Ierapetritou",
+    "venue": "Computers & Chemical Engineering",
+    "details": "188, 108769",
+    "year": 2024,
+    "doi": "10.1016/j.compchemeng.2024.108769"
+  },
+  {
+    "id": "ldpe-supply-chains",
+    "order": 4,
+    "kind": "journal",
+    "title": "Design of sustainable supply chains for managing plastic waste: The case of low density polyethylene",
+    "authors": "O. Badejo, B. Hernández, D. G. Vlachos, M. G. Ierapetritou",
+    "venue": "Sustainable Production and Consumption",
+    "details": "47, 460–473",
+    "year": 2024,
+    "doi": "10.1016/j.spc.2024.04.021"
+  },
+  {
+    "id": "disruption-uncertainty",
+    "order": 5,
+    "kind": "journal",
+    "title": "A mathematical modeling approach for supply chain management under disruption and operational uncertainty",
+    "authors": "O. Badejo, M. G. Ierapetritou",
+    "venue": "AIChE Journal",
+    "details": "69 (4), e18037",
+    "year": 2023,
+    "doi": "10.1002/aic.18037"
+  },
+  {
+    "id": "tactical-operational",
+    "order": 6,
+    "kind": "journal",
+    "title": "Mathematical Programming Approach to Optimize Tactical and Operational Supply Chain Decisions under Disruptions",
+    "authors": "O. Badejo, M. G. Ierapetritou",
+    "venue": "Industrial & Engineering Chemistry Research",
+    "details": "61 (45), 16747–16763",
+    "year": 2022,
+    "doi": "10.1021/acs.iecr.2c01641"
+  },
+  {
+    "id": "planning-scheduling",
+    "order": 7,
+    "kind": "journal",
+    "title": "Integrating tactical planning, operational planning and scheduling using data-driven feasibility analysis",
+    "authors": "O. Badejo, M. G. Ierapetritou",
+    "venue": "Computers & Chemical Engineering",
+    "details": "161, 107759",
+    "year": 2022,
+    "doi": "10.1016/j.compchemeng.2022.107759"
+  },
+  {
+    "id": "modular-supply-chains",
+    "order": 8,
+    "kind": "journal",
+    "title": "Modular supply chain optimization considering demand uncertainty to manage risk",
+    "authors": "A. Bhosekar, O. Badejo, M. G. Ierapetritou",
+    "venue": "AIChE Journal",
+    "details": "67 (11), e17367",
+    "year": 2021,
+    "doi": "10.1002/aic.17367"
+  },
+  {
+    "id": "hpht-reservoir-fluids",
+    "order": 9,
+    "kind": "journal",
+    "title": "Emerging challenges in phase behavior modeling of reservoir fluids at high-pressure high-temperature (HPHT) conditions",
+    "authors": "F. U. Babalola, O. A. Badejo, B. A. Roy-Layinde",
+    "venue": "Geomechanics and Geophysics for Geo-Energy and Geo-Resources",
+    "details": "5 (4), 357–370",
+    "year": 2019,
+    "doi": "10.1007/s40948-019-00116-1"
+  },
+  {
+    "id": "lca-endpoint-indicators",
+    "order": 10,
+    "kind": "proceedings",
+    "title": "Multi-Stakeholder Optimization for Identification of Relevant Life Cycle Assessment Endpoint Indicators",
+    "authors": "D. T. Huynh, O. Badejo, B. Hernández, M. G. Ierapetritou",
+    "venue": "Systems and Control Transactions",
+    "details": "4, 2013–2018",
+    "year": 2025,
+    "doi": "10.69997/sct.184670"
+  },
+  {
+    "id": "plastic-waste-economy",
+    "order": 11,
+    "kind": "proceedings",
+    "title": "Facilitating the Shift Toward an Environmentally Friendly Plastic Waste Management Economy through Mathematical Optimization",
+    "authors": "O. Badejo, B. Hernández, M. G. Ierapetritou",
+    "venue": "Computer Aided Chemical Engineering",
+    "details": "53, 1189–1194",
+    "year": 2024,
+    "doi": "10.1016/b978-0-443-28824-1.50199-x"
+  },
+  {
+    "id": "disruption-demand",
+    "order": 12,
+    "kind": "proceedings",
+    "title": "Supply Chain Optimization Considering Disruption Demand Uncertainty",
+    "authors": "O. Badejo, M. G. Ierapetritou",
+    "venue": "Computer Aided Chemical Engineering",
+    "details": "52, 3345–3350",
+    "year": 2023,
+    "doi": "10.1016/b978-0-443-15274-0.50533-3"
+  },
+  {
+    "id": "focapo-upcycling",
+    "order": 13,
+    "kind": "proceedings",
+    "title": "Optimal design of supply chain for plastic upcycling considering economic and environmental indicators",
+    "authors": "O. Badejo, B. Hernández, M. G. Ierapetritou",
+    "venue": "Proceedings of FOCAPO/CPC 2023",
+    "details": "San Antonio, Texas",
+    "year": 2023
+  },
+  {
+    "id": "dissertation",
+    "order": 14,
+    "kind": "dissertation",
+    "title": "Enterprise-Wide Optimization Under Uncertainties and Disruptions: Developing a Framework for Integrated, Resilient, and Sustainable Supply Chain Modelling and Optimization",
+    "authors": "O. A. Badejo",
+    "venue": "University of Delaware",
+    "details": "PhD dissertation",
+    "year": 2024
+  }
+]
